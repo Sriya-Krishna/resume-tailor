@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 320px;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #fffaf5;
+      color: #1a1a1a;
+      padding: 20px;
+    }
+    h1 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+    .lm-status {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #5a5a5a;
+      margin-bottom: 12px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #d4d4d4;
+      flex-shrink: 0;
+    }
+    .dot.connected { background: #22c55e; }
+    .dot.disconnected { background: #ef4444; }
+    button {
+      width: 100%;
+      padding: 11px 16px;
+      border: none;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      background: linear-gradient(160deg, #f97316, #ea580c);
+      color: #fff;
+      transition: opacity 0.15s;
+    }
+    button:hover:not(:disabled) { opacity: 0.9; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    #status {
+      margin-top: 12px;
+      font-size: 12px;
+      color: #5a5a5a;
+      min-height: 18px;
+      line-height: 1.4;
+    }
+    #status.error { color: #dc2626; }
+    #status.success { color: #16a34a; }
+  </style>
+</head>
+<body>
+  <h1>Resume Tailor</h1>
+  <div class="lm-status">
+    <span class="dot" id="lmDot"></span>
+    <span id="lmLabel">Checking LM Studio...</span>
+  </div>
+  <button id="extractBtn" disabled>Extract JD & Send</button>
+  <div id="status"></div>
+  <script src="popup.js"></script>
+</body>
+</html>

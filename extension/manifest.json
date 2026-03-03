@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Resume Tailor - JD Extractor",
+  "version": "1.0.0",
+  "description": "Extract job descriptions from any page and send to Resume Tailor",
+  "permissions": ["activeTab", "scripting", "tabs"],
+  "host_permissions": [
+    "https://petticoated-annita-superactively.ngrok-free.dev/*",
+    "http://localhost:5173/*"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}

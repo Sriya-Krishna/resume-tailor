@@ -1,0 +1,187 @@
+\documentclass[10pt,letterpaper]{article}
+
+% --- Packages ---
+\usepackage[margin=0.4in, top=0.3in, bottom=0.3in]{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{tabularx}
+\usepackage{multicol}
+\usepackage{parskip}
+\usepackage{graphicx}
+\usepackage{tikz}
+
+% --- Colors ---
+\definecolor{headingblue}{HTML}{1A3A5C}
+\definecolor{accentblue}{HTML}{2B6CB0}
+\definecolor{darkgray}{HTML}{333333}
+\definecolor{medgray}{HTML}{555555}
+\definecolor{highlightyellow}{HTML}{FFF3B0}
+\definecolor{headingorange}{HTML}{D35400}
+
+% --- Hyperlink Setup ---
+\hypersetup{colorlinks=true, urlcolor=accentblue, linkcolor=accentblue}
+
+% --- Font ---
+\usepackage[T1]{fontenc}
+\usepackage{charter}
+
+% --- Remove page number ---
+\pagestyle{empty}
+
+% --- Section Formatting ---
+\titleformat{\section}{\color{headingorange}\bfseries\normalsize\uppercase}{}{0em}{}[\vspace{-0.8em}\textcolor{headingorange}{\rule{\linewidth}{0.5pt}}]
+\titlespacing{\section}{0pt}{10pt}{1pt}
+
+% --- Custom Commands ---
+\newcommand{\resumeHeading}[4]{%
+  \textbf{\color{darkgray}#1} \hfill {\small\color{medgray}#2} \\[-2pt]
+  {\small\itshape #3} \hfill {\small\itshape\color{medgray} #4}
+}
+
+\newcommand{\projectHeading}[2]{%
+  \textbf{\color{darkgray}#1} \hfill {\small\color{medgray}#2}
+}
+
+% --- Experience entry spacing (adjust this single value to control gap between companies) ---
+\newlength{\expgap}
+\setlength{\expgap}{8pt}
+
+% --- Bullet style ---
+\setlist[itemize]{leftmargin=1.2em, itemsep=0pt, parsep=0pt, topsep=-2pt, label=\textcolor{accentblue}{\textbullet}}
+
+\begin{document}
+
+% ===================== HEADER =====================
+\begin{center}
+  {\LARGE\bfseries\color{headingblue} KRISHNA INAPURAPU} \\[4pt]
+  {\small\color{medgray}
+    \href{mailto:inapurapu.k@northeastern.edu}{inapurapu.k@northeastern.edu} $\cdot$
+    617-652-4258 $\cdot$
+    \href{https://www.linkedin.com/in/suraj-ikn/}{linkedin.com/in/suraj-ikn}
+  }\\[2pt]
+  {\small\color{darkgray} 7 Years AI Experience\enspace|\enspace LLM, Agentic \& Gen AI Applications\enspace|\enspace NLP \& Data Retrieval\enspace|\enspace Scalable ML Systems}
+\end{center}
+
+\vspace{-6pt}
+
+% ===================== EDUCATION =====================
+\section{Education}
+
+\resumeHeading{Master of Science in Artificial Intelligence}{Jan 2025 -- Dec 2026}{Northeastern University -- Khoury College of Computer Sciences}{Boston, MA}
+
+\vspace{2pt}
+
+\resumeHeading{Bachelor of Technology in Electrical Engineering}{Sep 2012 -- May 2016}{JNT University, Kakinada}{India}
+
+% ===================== SKILLS =====================
+\section{Skills}
+\vspace{0pt}
+{\color{darkgray}
+\begin{tabularx}{\textwidth}{@{}r >{\raggedright\arraybackslash}X@{}}
+\textbf{Languages \& ML:} & Python, JavaScript, PyTorch, TensorFlow, Hugging Face Transformers, Scikit-learn, Pandas, NumPy \\[1.5pt]
+\textbf{LLMs \& AI:} & RAG, Agentic AI, Langchain, PEFT, RL, Quantization, vLLM, VERL, Similarity Search, MCP \\[1.5pt]
+\textbf{Infrastructure:} & Docker, Kubernetes, AWS, GCP, Azure, Airflow, Grafana, Jenkins, RabbitMQ, CI/CD, REST, Microservices \\[1.5pt]
+\textbf{Data \& Cloud:} & MongoDB, PostgreSQL, Snowflake, SQL, FAISS, Qdrant, S3, Athena, Node.js \\[1.5pt]
+\textbf{Practices:} & Project Management, Product Development, MLOps, DevOps, SDLC, Data Science, Predictive Analytics \\[1.5pt]
+\textbf{Relevant skills:} & Git
+\end{tabularx}
+}
+
+% ===================== EXPERIENCE =====================
+\section{Experience}
+
+\resumeHeading{Lead AI/ML Engineer}{Apr 2024 -- Oct 2024}{Indium Software}{Bengaluru, India}
+\begin{itemize}
+  \item Led multiple GenAI products and POCs for pre-sales; helped win 2 major clients
+  \item Led and trained a team of 4; owned cross-functional communication and delivery planning
+  \item Built LLM-based compliance system verifying millions of documents across thousands of clients with \textbf{90\%+ accuracy} using RAG and tool-augmented pipelines. Architected for \textbf{1M+ document scale} with testing, evals, CI/CD, batching, and async workers
+  \item Built internal LLM customization platform: PEFT fine-tuning, optional quantization, experiment tracking, deployment packaging. Standardized datasets, adapters, and configs for repeatable model comparisons
+  \item Built backend infrastructure: document ingestion, prompt stores, vector stores (MongoDB + Qdrant), containerized services (Docker/Kubernetes), RAG evaluation harnesses, CI checks, and regression evals
+  \item Used GLiNER NER as retrieval tools to improve extraction, reduce hallucinations, and build scalable GraphRAG for context management
+  \item Fine-tuned Qwen-Vision LLM - PyTorch for text/entity extraction from financial documents; automated compliance checks during client induction via RAG with auditable outputs
+  \item Integrated LangChain and Toolformer to automate QA processes
+  \item Implemented evidence-first outputs: chunk-level citations, structured JSON decisions, threshold-based safe fallbacks
+  \item \textbf{Awarded Best Innovator} company-wide within 3 months
+\end{itemize}
+
+\vspace{\expgap}
+
+\resumeHeading{Senior Engineer}{Dec 2022 -- Oct 2023}{VOICEplug AI}{Remote, India}
+\begin{itemize}
+  \item \textbf{Production voice ordering assistant} --- Built and iterated a multichannel conversational AI system for high-ticket restaurant chains, handling confirmations, error recovery, safe fallbacks, and resilience to real-world speech variability across multi-turn dialogues
+  \item \textbf{NER system overhaul} --- Designed and shipped a few-shot NER pipeline combining BERT, Sentence Transformers, T5 distillation, and custom transformer token classification --- improved entity generalization accuracy from \textbf{50\% to 85\%+} on long-tail menu patterns. Integrated semantic search and lightweight knowledge-graph cues for one-shot/few-shot entity grounding
+  \item \textbf{ASR pipeline improvements} --- Enhanced speech recognition with custom-trained Transformers on Azure; integrated Python TTS/STT services and tuned post-processing around ASR error patterns to stabilize downstream NER and slot filling
+  \item \textbf{Business logic and backend} --- Structured an explosion of business rules into decision-tree style guardrails, improving maintainability and latency. Migrated database from SQL to NoSQL to support multi-turn state management
+  \item \textbf{ML training and deployment pipeline} --- Built end-to-end pipeline for training data creation, fine-tuning, validation, and deployment of LLMs and NER models
+  \item \textbf{Testing and automation} --- Designed a conversation-level testing suite that increased productionization speed of bug fixes by \textbf{70\%+}
+  \item \textbf{LLM exploration} --- Implemented RLHF on LLaMA for a specific use case; evaluated GPT-4 API and Mixtral as replacements for pipeline components
+  \item \textbf{Chatbot and infrastructure} --- Chatbot implementations with Rasa; DevOps/MLOps with AWS and Azure AI
+\end{itemize}
+
+\vspace{\expgap}
+
+\resumeHeading{Senior Machine Learning Engineer}{Oct 2016 -- Nov 2022}{Kairos Technologies Inc}{Hyderabad, India}
+\begin{itemize}
+  \item Led AI/ML initiatives, products, and pre-sales for major clients including Infosys; mentored 20+ team members and established reusable ML patterns (data ingestion, evals, dashboards). \textbf{Awarded Best Innovating Team} for Infosys client
+  \item Owned system design for production ML applications: microservices, DB schemas, deployment orchestration, observability, and iterative improvement loops. Followed agile methodologies to plan, estimate, and execute
+\end{itemize}
+\vspace{2pt}
+{\small\itshape Project: Ally Bank (USA) --- Consultant via Infosys}
+\begin{itemize}
+  \item Enhanced enterprise conversational AI as Data Scientist / NLP Engineer --- improved retrieval, clustering, and entity/intent pipelines; reduced bot churn by \textbf{\textasciitilde5$\times$}
+  \item Built one-shot/few-shot frameworks for streamlined data ingestion, identification, and an efficient retrieval + clustering system with retraining support (Streamlit)
+  \item Built knowledge graph workflows and visualization for operational insights (NetworkX, Grafana); surfaced executive-ready reporting to leadership
+\end{itemize}
+\vspace{2pt}
+{\small\itshape Project: Western Union --- ML and Python Tech Lead}
+\begin{itemize}
+  \item Architected a reusable virtual assistant framework from scratch with Salesforce integration --- discontinued Rasa and built a custom chatbot using transformers, semantic search, Elasticsearch, one-shot learning, unstructured data search, and human-in-the-loop procedures. Delivered within 5 months
+  \item Pioneered live one-shot learning chatbots; reduced bot churn rate by at least \textbf{5$\times$}. Worked closely with BA and client to optimize bot chat flow
+  \item Built intent/slot services, retrieval services, analytics UI, and model training pipelines; integrated TensorBoard/Power BI style dashboards
+\end{itemize}
+\vspace{2pt}
+{\small\itshape Project: Skil.ai --- ML and Python Engineer}
+\begin{itemize}
+  \item Document AI products: Built end-to-end web applications with deep learning backend for large-volume document parsing and data extraction. Implemented multimodal classification and entity extraction using text + image/layout (LayoutLM, object detection models) --- reduced manual work by \textbf{\textasciitilde60\%}. Queue-based processing via RabbitMQ; hosted on on-prem NVIDIA Dockers and GPU. Built tools for annotation, evals, and dashboards
+  \item Lisa --- Virtual Interview Bot: Web-based application using YOLO, DeepFace, and emotion classification for candidate face comparison, fraud detection, and interview analytics
+  \item Automated Resume Parsing \& JD--Candidate Matching: Prototyped NLP-based workflows using structured extraction
+\end{itemize}
+\vspace{2pt}
+{\small\itshape General Technical Contributions}
+\begin{itemize}
+  \item Researched and developed frameworks for data ingestion and entity extraction using NLP and computer vision; integrated visualization/training analytics (TensorBoard, Power BI, Streamlit, SQLite, XGBoost)
+  \item Well-versed with NLP-related cloud services: AWS, Google DialogFlow, IBM Watson, Microsoft Bot Framework, Facebook Messenger. Built multilingual chatbots
+\end{itemize}
+
+% ===================== PROJECTS =====================
+\section{Masters Projects}
+
+\projectHeading{Multi-turn Agentic OS Workflow Automation}{\textit{Ongoing}} \\[-14pt]
+\begin{itemize}
+  \item Built AI platform that records web actions, interprets intent via multi-provider LLMs, and auto-generates deployable n8n workflows for non-technical users
+  \item Designed self-healing Playwright microservice that generates browser scripts from recorded behavior and auto-patches on site changes, reducing runtime AI costs to near zero
+  \item Architected intent-first engine where screen recordings provide \textbf{70\%+} of workflow scaffolding, with LLM-driven clarification resolving the rest
+\end{itemize}
+
+\vspace{3pt}
+
+\projectHeading{Next Sentence Prediction \& Compression Mechanics}{ \href{https://github.com/Sriya-Krishna/token-compression-analytics}{GitHub}} \\[-14pt]
+\begin{itemize}
+  \item Built four models exploring sentence-level latent modeling for next-sentence prediction, framing NSP as a compression problem rather than token-level generation
+  \item Studied sentence-level training signals through the lens of compression and long-context behavior; characterized failure modes where discourse objectives improve continuity but lose fine-grained detail
+  \item Deep-diving DeepSeek OCR's compression mechanics (SAM$\rightarrow$downsampling$\rightarrow$CLIP$\rightarrow$MoE); developing hypotheses connecting vision-based representations to detail-preserving compression for NLP
+  \item Tracked experiments with Weights \& Biases
+\end{itemize}
+
+\vspace{3pt}
+
+\projectHeading{Medicare Knowledge Graph Assistant with LLMs}{\href{https://github.com/SthuthyEva/Summer-2025-NLP-Final-Project}{GitHub}} \\[-14pt]
+\begin{itemize}
+  \item An AI-powered Medicare application that uses Named Entity Recognition (NER) to extract diseases, drugs, and symptoms from clinical text
+  \item The system builds a knowledge graph to detect and explain potential drug interactions and treatment conflicts
+  \item It enhances clinical decision-making with transparency
+\end{itemize}
+
+\end{document}
